@@ -1,0 +1,23 @@
+pba:
+  data-plane-address: "nam1.packetbroker.io:443"
+
+  net-id: "000013"
+  tenant-id: "htdvisser-edge"
+
+  forwarder:
+    enable: true
+
+  home-network:
+    enable: true
+
+
+gs:
+  forward:
+    cluster: ["00000000/0"]
+    packetbroker: ["00000000/0"]
+
+
+ns:
+  net-id: "000013"
+  dev-addr-prefixes: ["27ABCD00/24"]
+
