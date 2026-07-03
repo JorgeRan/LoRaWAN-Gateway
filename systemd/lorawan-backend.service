@@ -1,0 +1,17 @@
+[Unit]
+Description=LoRaWAN HTTP Backend (Broker)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gimbal
+WorkingDirectory=/home/gimbal/Desktop/LoRaWAN-Gateway/LoRaWAN-HTTP-app/LoRaWAN Broker
+ExecStart=/home/gimbal/.nvm/versions/node/v24.17.0/bin/node lorawan_broker_http.js
+Restart=always
+RestartSec=5
+Environment=PATH=/home/gimbal/.nvm/versions/node/v24.17.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

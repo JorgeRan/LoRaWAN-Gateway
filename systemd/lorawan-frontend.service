@@ -1,0 +1,18 @@
+[Unit]
+Description=LoRaWAN HTTP Frontend (Vite)
+After=network-online.target lorawan-backend.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gimbal
+WorkingDirectory=/home/gimbal/Desktop/LoRaWAN-Gateway/LoRaWAN-HTTP-app/app
+ExecStartPre=/home/gimbal/.nvm/versions/node/v24.17.0/bin/npm run build
+ExecStart=/home/gimbal/.nvm/versions/node/v24.17.0/bin/npm run preview -- --host 0.0.0.0 --port 5173
+Restart=always
+RestartSec=5
+Environment=PATH=/home/gimbal/.nvm/versions/node/v24.17.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

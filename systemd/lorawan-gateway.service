@@ -1,0 +1,17 @@
+[Unit]
+Description=LoRaWAN Gateway Packet Forwarder (US915)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gimbal
+WorkingDirectory=/home/gimbal/Desktop/LoRaWAN-Gateway/sx1302_hal/packet_forwarder
+ExecStart=/home/gimbal/Desktop/LoRaWAN-Gateway/sx1302_hal/packet_forwarder/lora_pkt_fwd -c /home/gimbal/Desktop/LoRaWAN-Gateway/sx1302_hal/packet_forwarder/global_conf.json.sx1250.US915
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
